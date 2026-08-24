@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="TemplateProxy" format=3 uid="uid://c3traotjfmjgl"]
+
+[ext_resource type="Script" uid="uid://dvgrhi2dy8xjb" path="res://backendnodes/TemplateProxy.gd" id="1_jnfii"]
+[ext_resource type="Script" uid="uid://dda7q4shp2pjb" path="res://backendnodes/YnaSyntaxBaseResource.gd" id="2_d80fs"]
+[ext_resource type="Script" uid="uid://kyn0ysxh5nf7" path="res://backendnodes/YnaStoreNamedThing.gd" id="3_721l1"]
+[ext_resource type="Script" uid="uid://njqld2ggdtfw" path="res://backendnodes/YnaTemplateWithNamedKey.gd" id="5_nxn3o"]
+
+[sub_resource type="Resource" id="Resource_4s0cy"]
+script = ExtResource("3_721l1")
+template = "{set:%;%;}"
+name = "Variable Storing"
+description = "Store a variable that can be later recalled."
+human_readable_template = "{set:<key>;<value>;}"
+documentation_link = "https://42.rockett.space/yna.html#set"
+output_name = "Definition"
+socket_names = Array[String](["Key", "Value"])
+metadata/_custom_type_script = "uid://kyn0ysxh5nf7"
+
+[sub_resource type="Resource" id="Resource_t27w5"]
+script = ExtResource("5_nxn3o")
+template = "{%}"
+name = "Recall Variable"
+description = "Recalls one variable given the name"
+human_readable_template = "{<key>}"
+documentation_link = "https://42.rockett.space/yna.html#set"
+socket_names = Array[String](["Key"])
+metadata/_custom_type_script = "uid://njqld2ggdtfw"
+
+[sub_resource type="Resource" id="Resource_dx765"]
+script = ExtResource("5_nxn3o")
+template = "{set:%;}"
+name = "Delete variable"
+human_readable_template = "{set:<key>;}"
+socket_names = Array[String](["Key"])
+metadata/_custom_type_script = "uid://njqld2ggdtfw"
+
+[resource]
+script = ExtResource("1_jnfii")
+variants = Array[ExtResource("2_d80fs")]([SubResource("Resource_4s0cy"), SubResource("Resource_t27w5"), SubResource("Resource_dx765")])
+name = "Variables"
+description = "Declarations for variables.
+
+While they are similar in template syntax, they operate different in Yna, so keep that in mind."
+documentation_link = "https://42.rockett.space/yna.html#set"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"

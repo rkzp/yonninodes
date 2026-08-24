@@ -1,0 +1,442 @@
+[gd_scene format=3 uid="uid://be42xxndp8v73"]
+
+[ext_resource type="Script" uid="uid://dda7q4shp2pjb" path="res://backendnodes/YnaSyntaxBaseResource.gd" id="1_k4288"]
+[ext_resource type="Resource" uid="uid://dfwqmkh4h7lhr" path="res://blocktypes/basic_text_utils.tres" id="2_8yjtx"]
+[ext_resource type="Resource" uid="uid://r2j27gc2mhdc" path="res://blocktypes/ynaconditionals.tres" id="3_q0a35"]
+[ext_resource type="Resource" uid="uid://d2hc55uq54q74" path="res://blocktypes/ynafunctions.tres" id="4_4s0cy"]
+[ext_resource type="Resource" uid="uid://c3traotjfmjgl" path="res://blocktypes/ynavariables.tres" id="4_q0a35"]
+[ext_resource type="Resource" uid="uid://d031piegcaiwr" path="res://blocktypes/ynasimple_format_objects.tres" id="5_3btpq"]
+[ext_resource type="Resource" uid="uid://dgod6om2rcdj6" path="res://blocktypes/ynasplit.tres" id="6_1ys5w"]
+[ext_resource type="Script" uid="uid://dchtd2j8c1t41" path="res://backendnodes/Concatenate.gd" id="7_kxsle"]
+[ext_resource type="Script" uid="uid://dvgrhi2dy8xjb" path="res://backendnodes/TemplateProxy.gd" id="8_3btpq"]
+[ext_resource type="Script" uid="uid://b4nmhlgnsh4fc" path="res://grapheditor/YnaGraphEdit.gd" id="8_t27w5"]
+[ext_resource type="Script" uid="uid://qlmnv11mbmqh" path="res://backendnodes/YnaTemplateResource.gd" id="9_3btpq"]
+[ext_resource type="Script" uid="uid://kyn0ysxh5nf7" path="res://backendnodes/YnaStoreNamedThing.gd" id="10_kwc7g"]
+[ext_resource type="Texture2D" uid="uid://fcrbwiym263q" path="res://iconography/banner_narrow.png" id="12_7py46"]
+[ext_resource type="Script" uid="uid://njqld2ggdtfw" path="res://backendnodes/YnaTemplateWithNamedKey.gd" id="12_wksbx"]
+[ext_resource type="Texture2D" uid="uid://c100vdof4778t" path="res://iconography/heart.png" id="13_kwc7g"]
+
+[sub_resource type="GDScript" id="GDScript_uc671"]
+script/source = "extends VBoxContainer
+
+@export var types: Array[YnaSyntaxBaseResource]
+@export var graphedit: GraphEdit
+
+func _ready() -> void:
+	for type in types:
+		var template_entry := TemplatePaletteEntry.new()
+		template_entry.linked_template = type
+		template_entry.graphedit = graphedit
+		add_child(template_entry)
+"
+
+[sub_resource type="Resource" id="Resource_wksbx"]
+script = ExtResource("9_3btpq")
+template = "{upper:%;}"
+name = "UPPERCASE"
+socket_names = Array[String](["content"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_3v1c7"]
+script = ExtResource("9_3btpq")
+template = "{lower:%;}"
+name = "lowercase"
+socket_names = Array[String](["content"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_qd6k7"]
+script = ExtResource("9_3btpq")
+template = "{title:%;}"
+name = "TitleCase"
+socket_names = Array[String](["content"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_kxsle"]
+script = ExtResource("8_3btpq")
+variants = Array[ExtResource("1_k4288")]([SubResource("Resource_wksbx"), SubResource("Resource_3v1c7"), SubResource("Resource_qd6k7")])
+name = "Case Functions"
+description = "Case functions change the case of a block of evaluated content, either to UPPER, lower or Title case."
+documentation_link = "https://42.rockett.space/yna.html#case"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"
+
+[sub_resource type="Resource" id="Resource_2qtvm"]
+script = ExtResource("9_3btpq")
+template = "{len:%;}"
+name = "Content Length"
+description = "Gets the length of the given evaluated content."
+human_readable_template = "{len:<content>;}"
+documentation_link = "https://42.rockett.space/yna.html#len"
+output_name = "length"
+socket_names = Array[String](["content"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_lmvvn"]
+script = ExtResource("9_3btpq")
+template = "{choose:%;}"
+name = "Choose"
+socket_names = Array[String](["List"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_hcdi5"]
+script = ExtResource("10_kwc7g")
+recall_prefix = "choose"
+template = "{choose%:%;}"
+name = "Choose and store to variable"
+socket_names = Array[String](["Key name suffix", "List"])
+metadata/_custom_type_script = "uid://kyn0ysxh5nf7"
+
+[sub_resource type="Resource" id="Resource_c5twx"]
+script = ExtResource("7_kxsle")
+template = ";"
+name = "Merge items into list for Choose"
+metadata/_custom_type_script = "uid://dchtd2j8c1t41"
+
+[sub_resource type="Resource" id="Resource_kwc7g"]
+script = ExtResource("8_3btpq")
+variants = Array[ExtResource("1_k4288")]([SubResource("Resource_lmvvn"), SubResource("Resource_hcdi5"), SubResource("Resource_c5twx")])
+name = "Choose Random"
+description = "Chooses a random element from a given list."
+human_readable_template = "{choose[<k>]:<option>;<option>[;<...>];}"
+documentation_link = "https://42.rockett.space/yna.html#choose"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"
+
+[sub_resource type="Resource" id="Resource_7py46"]
+script = ExtResource("9_3btpq")
+template = "{num:%;%;}"
+name = "Random number"
+socket_names = Array[String](["Min", "Max", "Step"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_88wkp"]
+script = ExtResource("10_kwc7g")
+recall_prefix = "num"
+template = "{num%:%;%;}"
+name = "Random number (store to variable)"
+socket_names = Array[String](["Variable suffix", "Min", "Max"])
+metadata/_custom_type_script = "uid://kyn0ysxh5nf7"
+
+[sub_resource type="Resource" id="Resource_uc671"]
+script = ExtResource("9_3btpq")
+template = "{num:%;%;%;}"
+name = "Random number with a step"
+socket_names = Array[String](["Min", "Max", "Step"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_rn3w2"]
+script = ExtResource("10_kwc7g")
+recall_prefix = "num"
+template = "{num%:%;%;%;}"
+name = "Random number with step, store to variable"
+socket_names = Array[String](["Variable suffix", "Min", "Max", "Step"])
+metadata/_custom_type_script = "uid://kyn0ysxh5nf7"
+
+[sub_resource type="Resource" id="Resource_dp3ds"]
+script = ExtResource("8_3btpq")
+variants = Array[ExtResource("1_k4288")]([SubResource("Resource_7py46"), SubResource("Resource_88wkp"), SubResource("Resource_uc671"), SubResource("Resource_rn3w2")])
+name = "Random Number"
+description = "Gets a random number between a given range."
+human_readable_template = "{num[<k>][:[<min=0>];<max=100>[;<step=1>]];}"
+documentation_link = "https://42.rockett.space/yna.html#num"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"
+
+[sub_resource type="Resource" id="Resource_mcmho"]
+script = ExtResource("10_kwc7g")
+template = "{save:%;%;}"
+name = "Save state"
+output_name = "Operator"
+socket_names = Array[String](["name", "content"])
+metadata/_custom_type_script = "uid://kyn0ysxh5nf7"
+
+[sub_resource type="Resource" id="Resource_thlol"]
+script = ExtResource("12_wksbx")
+template = "{%}"
+name = "Recall saved state"
+output_name = "Content"
+socket_names = Array[String](["key"])
+metadata/_custom_type_script = "uid://njqld2ggdtfw"
+
+[sub_resource type="Resource" id="Resource_ta0gc"]
+script = ExtResource("12_wksbx")
+template = "{save:%;}"
+name = "Delete state variable"
+output_name = "Operator"
+socket_names = Array[String](["key"])
+metadata/_custom_type_script = "uid://njqld2ggdtfw"
+
+[sub_resource type="Resource" id="Resource_ajpey"]
+script = ExtResource("9_3btpq")
+template = "{init}%{endinit}%"
+name = "Inject state init"
+output_name = "Tag"
+socket_names = Array[String](["Init (runs once)", "Content (runs each time)"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_3b0jk"]
+script = ExtResource("8_3btpq")
+variants = Array[ExtResource("1_k4288")]([SubResource("Resource_mcmho"), SubResource("Resource_thlol"), SubResource("Resource_ta0gc"), SubResource("Resource_ajpey")])
+name = "State persistency"
+description = "Set of objects for saving, loading and otherwise manipulating states between calls"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"
+
+[sub_resource type="GDScript" id="GDScript_1ys5w"]
+script/source = "extends Button
+
+@export var linked_node: Control
+
+func _ready() -> void:
+	pressed.connect(func():
+		if linked_node:
+			linked_node.visible = not linked_node.visible
+		)
+"
+
+[sub_resource type="GDScript" id="GDScript_t27w5"]
+script/source = "extends Button
+
+@export var other_node: Control
+
+func _ready() -> void:
+	pressed.connect(func(): other_node.visible = not other_node.visible)
+"
+
+[sub_resource type="Shader" id="Shader_dcdw3"]
+code = "shader_type canvas_item;
+
+uniform sampler2D bgtex: hint_screen_texture;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	COLOR.rgb = mix(textureLod(bgtex, SCREEN_UV, 2).rgb, vec3(0.2), 0.6);
+	COLOR.a = 1.0;
+	// Called for every pixel the material is visible on.
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lumuc"]
+shader = SubResource("Shader_dcdw3")
+
+[node name="Control" type="Control" unique_id=1217254369]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="editor" type="HBoxContainer" parent="." unique_id=1965426212]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="editor" unique_id=852875172]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="editor/ScrollContainer" unique_id=445443389 node_paths=PackedStringArray("graphedit")]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+script = SubResource("GDScript_uc671")
+types = Array[ExtResource("1_k4288")]([ExtResource("2_8yjtx"), ExtResource("5_3btpq"), SubResource("Resource_kxsle"), SubResource("Resource_2qtvm"), SubResource("Resource_kwc7g"), SubResource("Resource_dp3ds"), ExtResource("4_q0a35"), ExtResource("4_4s0cy"), ExtResource("3_q0a35"), ExtResource("6_1ys5w"), SubResource("Resource_3b0jk")])
+graphedit = NodePath("../../GraphEdit")
+
+[node name="Button" type="Button" parent="editor" unique_id=1042225452 node_paths=PackedStringArray("linked_node")]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+offset_transform_visual_only = false
+script = SubResource("GDScript_1ys5w")
+linked_node = NodePath("../ScrollContainer")
+
+[node name="Label" type="Label" parent="editor/Button" unique_id=555474472]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_rotation = -1.5707964
+offset_transform_visual_only = false
+text = "toggle node palette"
+
+[node name="GraphEdit" type="GraphEdit" parent="editor" unique_id=799446202]
+layout_mode = 2
+size_flags_horizontal = 3
+right_disconnects = true
+type_names = {
+0: "text",
+2: "name"
+}
+show_zoom_label = true
+script = ExtResource("8_t27w5")
+
+[node name="Button" type="Button" parent="editor/GraphEdit" unique_id=978542078 node_paths=PackedStringArray("other_node")]
+z_index = 100
+layout_mode = 0
+offset_left = 357.0
+offset_top = 12.0
+offset_right = 411.0
+offset_bottom = 43.0
+text = "about YonniNodes"
+script = SubResource("GDScript_t27w5")
+other_node = NodePath("../../../about")
+
+[node name="versionlabel" type="Label" parent="." unique_id=1834068896]
+modulate = Color(1, 1, 1, 0.5019608)
+z_index = 100
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -32.0
+offset_right = -10.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "[beta] 1.1 for yna5"
+horizontal_alignment = 2
+
+[node name="about" type="Panel" parent="." unique_id=1710861082]
+material = SubResource("ShaderMaterial_lumuc")
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 100.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="about" unique_id=1266351875]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="about/ScrollContainer" unique_id=1173892737]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="TextureRect" parent="about/ScrollContainer/VBoxContainer" unique_id=833111621]
+layout_mode = 2
+texture = ExtResource("12_7py46")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="about/ScrollContainer/VBoxContainer/Label" unique_id=431110205]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_top = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "v1.1 beta"
+
+[node name="Label2" type="Label" parent="about/ScrollContainer/VBoxContainer" unique_id=27294449]
+layout_mode = 2
+text = "a graph-node based yna tag generator for 42"
+
+[node name="HSeparator2" type="HSeparator" parent="about/ScrollContainer/VBoxContainer" unique_id=747706820]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="about/ScrollContainer/VBoxContainer" unique_id=1347097636]
+layout_mode = 2
+text = "how to use:
+1. plop some nodes and arrange them
+2. connect them up to output node
+3. hit \"generate output\"
+4. tweak the output and plop it into your 42 tag
+
+there's no hot reconnect - you have to disconnect first
+to delete a node, select it and tap delete on your keyboard"
+
+[node name="HSeparator3" type="HSeparator" parent="about/ScrollContainer/VBoxContainer" unique_id=1714746750]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="about/ScrollContainer/VBoxContainer" unique_id=936534810]
+layout_mode = 2
+text = "known issues:
+- not all yna objects are implemented yet
+- no hot reconnect
+- no node search
+- nodes spawn at center of canvas
+- no saving, loading and .yna exports yet
+- no ctrl+c, ctrl+v, ctrl+x, ctrl+d"
+
+[node name="HSeparator4" type="HSeparator" parent="about/ScrollContainer/VBoxContainer" unique_id=1388464738]
+layout_mode = 2
+
+[node name="Label5" type="Label" parent="about/ScrollContainer/VBoxContainer" unique_id=493875056]
+layout_mode = 2
+text = "app made by CaveJ376, with love from Russia
+42 and yna made by RocketLanterns"
+
+[node name="TextureRect" type="TextureRect" parent="about/ScrollContainer/VBoxContainer/Label5" unique_id=2009568062]
+texture_filter = 1
+layout_mode = 1
+offset_left = 350.0
+offset_top = 2.0
+offset_right = 367.0
+offset_bottom = 19.0
+texture = ExtResource("13_kwc7g")
+stretch_mode = 4
+
+[node name="LinkButton" type="LinkButton" parent="about/ScrollContainer/VBoxContainer" unique_id=1799424362]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cave's Discord server"
+uri = "https://discord.gg/fhn5bR2rVj"
+
+[node name="LinkButton3" type="LinkButton" parent="about/ScrollContainer/VBoxContainer" unique_id=1473542085]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Source code"
+uri = "https://github.com/rkzp/yonninodes"
+
+[node name="LinkButton2" type="LinkButton" parent="about/ScrollContainer/VBoxContainer" unique_id=229791485]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "42"
+uri = "https://42.rockett.space/"
+
+[node name="_spacer" type="Control" parent="about/ScrollContainer/VBoxContainer" unique_id=103191951]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="about/ScrollContainer/VBoxContainer" unique_id=15840177]
+layout_mode = 2
+text = "close"
+
+[connection signal="pressed" from="about/ScrollContainer/VBoxContainer/Button" to="about" method="hide"]

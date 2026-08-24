@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="TemplateProxy" format=3 uid="uid://d2hc55uq54q74"]
+
+[ext_resource type="Script" uid="uid://dvgrhi2dy8xjb" path="res://backendnodes/TemplateProxy.gd" id="1_ikjev"]
+[ext_resource type="Script" uid="uid://dda7q4shp2pjb" path="res://backendnodes/YnaSyntaxBaseResource.gd" id="2_ogqgk"]
+[ext_resource type="Script" uid="uid://kyn0ysxh5nf7" path="res://backendnodes/YnaStoreNamedThing.gd" id="3_ogqgk"]
+[ext_resource type="Script" uid="uid://njqld2ggdtfw" path="res://backendnodes/YnaTemplateWithNamedKey.gd" id="4_dx765"]
+[ext_resource type="Script" uid="uid://dchtd2j8c1t41" path="res://backendnodes/Concatenate.gd" id="5_pgerq"]
+
+[sub_resource type="Resource" id="Resource_dy0bo"]
+script = ExtResource("3_ogqgk")
+template = "{func:%;%;}"
+name = "Function declaration"
+description = "Declare a named function which you can call later."
+human_readable_template = "{func:<key>;<code>;}"
+output_name = "Definition"
+socket_names = Array[String](["Key", "Code"])
+metadata/_custom_type_script = "uid://kyn0ysxh5nf7"
+
+[sub_resource type="Resource" id="Resource_roxu1"]
+script = ExtResource("4_dx765")
+template = "{%}"
+name = "Function call w/o arguments"
+description = "Call given function, without passing any arguments.
+
+Warning: no checks on whether arguments are used or not are performed!"
+human_readable_template = "{<key>}"
+socket_names = Array[String](["Key"])
+metadata/_custom_type_script = "uid://njqld2ggdtfw"
+
+[sub_resource type="Resource" id="Resource_dx765"]
+script = ExtResource("4_dx765")
+template = "{%:%}"
+name = "Function call with arguments"
+description = "Call given function, passing selected arguments.
+
+Warning: no argument count checks are performed!"
+human_readable_template = "{<key>:<comma-separated args>}"
+socket_names = Array[String](["Key", "Arguments"])
+metadata/_custom_type_script = "uid://njqld2ggdtfw"
+
+[sub_resource type="Resource" id="Resource_pgerq"]
+script = ExtResource("5_pgerq")
+template = ","
+name = "Concatenate function arguments"
+description = "Helper function to concatenate multiple strings for use as function arguments."
+human_readable_template = "<arg1>,<arg2>"
+socket_names = Array[String](["argument %"])
+metadata/_custom_type_script = "uid://dchtd2j8c1t41"
+
+[resource]
+script = ExtResource("1_ikjev")
+variants = Array[ExtResource("2_ogqgk")]([SubResource("Resource_dy0bo"), SubResource("Resource_roxu1"), SubResource("Resource_dx765"), SubResource("Resource_pgerq")])
+name = "Functions"
+description = "Functions are declared using the func command. This is similar to the set command but does not evaluate the contents.
+This means that when you recall it, it executes the code again instead of just regurgitating the results."
+documentation_link = "https://42.rockett.space/yna.html#func"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"

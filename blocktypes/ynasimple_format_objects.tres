@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="TemplateProxy" format=3 uid="uid://d031piegcaiwr"]
+
+[ext_resource type="Script" uid="uid://dvgrhi2dy8xjb" path="res://backendnodes/TemplateProxy.gd" id="1_nb4op"]
+[ext_resource type="Script" uid="uid://dda7q4shp2pjb" path="res://backendnodes/YnaSyntaxBaseResource.gd" id="2_rchq1"]
+[ext_resource type="Script" uid="uid://dgt4g61l8oldk" path="res://backendnodes/YnaStaticToken.gd" id="3_t0utp"]
+[ext_resource type="Script" uid="uid://id4husmp2j2w" path="res://backendnodes/YnaNumberedArgument.gd" id="4_jfnh4"]
+
+[sub_resource type="Resource" id="Resource_55rbl"]
+script = ExtResource("3_t0utp")
+text = "{tag}"
+name = "Tag name"
+human_readable_template = "{tag}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_2pcd4"]
+script = ExtResource("3_t0utp")
+text = "{meid}"
+name = "Tag creator (ID)"
+human_readable_template = "{meid}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_23gy6"]
+script = ExtResource("3_t0utp")
+text = "{callerid}"
+name = "Tag Caller (ID)"
+human_readable_template = "{callerid}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_4pmyq"]
+script = ExtResource("3_t0utp")
+text = "{channelid}"
+name = "Channel where tag was called (ID)"
+human_readable_template = "{channelid}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_4t1hm"]
+script = ExtResource("3_t0utp")
+text = "{serverid}"
+name = "Server where tag was called (ID)"
+human_readable_template = "{serverid}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_gbsbp"]
+script = ExtResource("3_t0utp")
+text = "{uses}"
+name = "Tag uses"
+human_readable_template = "{uses}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_t27w5"]
+script = ExtResource("3_t0utp")
+text = "{arglen}"
+name = "Amount of tag call arguments"
+human_readable_template = "{arglen}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_l7siy"]
+script = ExtResource("4_jfnh4")
+template = "{arg%}"
+name = "Call argument"
+human_readable_template = "{arg<N>}"
+metadata/_custom_type_script = "uid://id4husmp2j2w"
+
+[sub_resource type="Resource" id="Resource_rasxv"]
+script = ExtResource("3_t0utp")
+text = "{args}"
+name = "All arguments as single string"
+human_readable_template = "{args}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_gjp1b"]
+script = ExtResource("3_t0utp")
+text = "{mentionlen}"
+name = "User mentions counter"
+human_readable_template = "{mentionlen}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_kljvy"]
+script = ExtResource("3_t0utp")
+text = "{generic}"
+name = "\"Generic\" flag"
+human_readable_template = "{generic}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[sub_resource type="Resource" id="Resource_6vh6g"]
+script = ExtResource("3_t0utp")
+text = "{base}"
+name = "\"Base\" flag"
+human_readable_template = "{base}"
+metadata/_custom_type_script = "uid://dgt4g61l8oldk"
+
+[resource]
+script = ExtResource("1_nb4op")
+variants = Array[ExtResource("2_rchq1")]([SubResource("Resource_55rbl"), SubResource("Resource_2pcd4"), SubResource("Resource_23gy6"), SubResource("Resource_4pmyq"), SubResource("Resource_4t1hm"), SubResource("Resource_gbsbp"), SubResource("Resource_t27w5"), SubResource("Resource_l7siy"), SubResource("Resource_rasxv"), SubResource("Resource_gjp1b"), SubResource("Resource_kljvy"), SubResource("Resource_6vh6g")])
+name = "Simple Format Objects"
+description = "Simple format objects that do not require any extra arguments.
+For omitted objects, please refer to the Yna documentation on how to use them.
+
+Pro tip: you can always write your own format objects using Text Input"
+documentation_link = "https://42.rockett.space/yna.html#format"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"

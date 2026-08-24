@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="TemplateProxy" format=3 uid="uid://dfwqmkh4h7lhr"]
+
+[ext_resource type="Script" uid="uid://dvgrhi2dy8xjb" path="res://backendnodes/TemplateProxy.gd" id="1_g2o44"]
+[ext_resource type="Script" uid="uid://dda7q4shp2pjb" path="res://backendnodes/YnaSyntaxBaseResource.gd" id="2_hlkj8"]
+[ext_resource type="Script" uid="uid://biwaleouur082" path="res://backendnodes/TextInputBox.gd" id="3_hlkj8"]
+[ext_resource type="Script" uid="uid://dchtd2j8c1t41" path="res://backendnodes/Concatenate.gd" id="4_pfdpo"]
+
+[sub_resource type="Resource" id="Resource_pfdpo"]
+script = ExtResource("3_hlkj8")
+name = "Text input"
+description = "Arbitrary text input. Allows you to enter any text."
+metadata/_custom_type_script = "uid://biwaleouur082"
+
+[sub_resource type="Resource" id="Resource_ixo1f"]
+script = ExtResource("4_pfdpo")
+name = "Basic Concatenate"
+description = "Merges multiple strings together"
+socket_names = Array[String](["String %"])
+metadata/_custom_type_script = "uid://dchtd2j8c1t41"
+
+[resource]
+script = ExtResource("1_g2o44")
+switch = false
+variants = Array[ExtResource("2_hlkj8")]([SubResource("Resource_pfdpo"), SubResource("Resource_ixo1f")])
+name = "Basic text utilities"
+description = "Nodes that perform undocumented operations of Yna language: text definition, concatenation, etc.
+
+Text input can be used to define Yna tag objects that are not possible with this graph editor."
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="TemplateProxy" format=3 uid="uid://r2j27gc2mhdc"]
+
+[ext_resource type="Script" uid="uid://dvgrhi2dy8xjb" path="res://backendnodes/TemplateProxy.gd" id="1_v0fo0"]
+[ext_resource type="Script" uid="uid://dda7q4shp2pjb" path="res://backendnodes/YnaSyntaxBaseResource.gd" id="2_fwyh4"]
+[ext_resource type="Script" uid="uid://qlmnv11mbmqh" path="res://backendnodes/YnaTemplateResource.gd" id="3_fqbdc"]
+
+[sub_resource type="Resource" id="Resource_1ys5w"]
+script = ExtResource("3_fqbdc")
+template = "{when:%;%;%;%;}"
+name = "Conditional (If)"
+description = "Conditionals, similar to if statements.
+Unlike the old version of yna, only the path chosen will be executed instead of the when block deciding just what output to post."
+human_readable_template = "{when:<a>;<op>;<b>;<true>;}"
+documentation_link = "https://42.rockett.space/yna.html#when"
+socket_names = Array[String](["A", "operator", "B", "output if true"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[sub_resource type="Resource" id="Resource_gbsbp"]
+script = ExtResource("3_fqbdc")
+template = "{when:%;%;%;%;%;}"
+name = "Conditional (If-else)"
+description = "Conditionals, similar to if statements.
+Unlike the old version of yna, only the path chosen will be executed instead of the when block deciding just what output to post."
+human_readable_template = "{when:<a>;<op>;<b>;<true>;<false>;}"
+documentation_link = "https://42.rockett.space/yna.html#when"
+socket_names = Array[String](["A", "operator", "B", "output if true", "output if false"])
+metadata/_custom_type_script = "uid://qlmnv11mbmqh"
+
+[resource]
+script = ExtResource("1_v0fo0")
+variants = Array[ExtResource("2_fwyh4")]([SubResource("Resource_1ys5w"), SubResource("Resource_gbsbp")])
+name = "Conditionals"
+description = "Conditionals, similar to if statements.
+Unlike the old version of yna, only the path chosen will be executed instead of the when block deciding just what output to post.
+
+...Practically speaking, a ternary operator."
+human_readable_template = "{when:<a>;<op>;<b>;<true>[;<false=None>];}"
+documentation_link = "https://42.rockett.space/yna.html#when"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"

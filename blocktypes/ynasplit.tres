@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="TemplateProxy" format=3 uid="uid://dgod6om2rcdj6"]
+
+[ext_resource type="Script" uid="uid://dvgrhi2dy8xjb" path="res://backendnodes/TemplateProxy.gd" id="1_d26se"]
+[ext_resource type="Script" uid="uid://dda7q4shp2pjb" path="res://backendnodes/YnaSyntaxBaseResource.gd" id="2_rwbln"]
+[ext_resource type="Script" uid="uid://kyn0ysxh5nf7" path="res://backendnodes/YnaStoreNamedThing.gd" id="3_uc671"]
+[ext_resource type="Script" uid="uid://njqld2ggdtfw" path="res://backendnodes/YnaTemplateWithNamedKey.gd" id="4_ujl66"]
+
+[sub_resource type="Resource" id="Resource_pfdpo"]
+script = ExtResource("3_uc671")
+template = "{split:%;%;}"
+name = "Split by comma"
+output_name = "Definition and count"
+socket_names = Array[String](["var", "content"])
+metadata/_custom_type_script = "uid://kyn0ysxh5nf7"
+
+[sub_resource type="Resource" id="Resource_ixo1f"]
+script = ExtResource("3_uc671")
+template = "{split:%;%;%;}"
+name = "Split by custom separator"
+output_name = "Definition and count"
+socket_names = Array[String](["var", "content", "sep"])
+metadata/_custom_type_script = "uid://kyn0ysxh5nf7"
+
+[sub_resource type="Resource" id="Resource_wnvr7"]
+script = ExtResource("4_ujl66")
+template = "{%%}"
+name = "Read split variable"
+socket_names = Array[String](["key", "index"])
+metadata/_custom_type_script = "uid://njqld2ggdtfw"
+
+[resource]
+script = ExtResource("1_d26se")
+variants = Array[ExtResource("2_rwbln")]([SubResource("Resource_pfdpo"), SubResource("Resource_ixo1f"), SubResource("Resource_wnvr7")])
+name = "Split Function"
+description = "Splits a string based on a given separator, generating a set of variables with the split values.
+Each element of the output will be saved in a variable with a given prefix, and counting up from 1.
+This function returns the total number of elements (which is by definition the highest valid output index.)"
+human_readable_template = "{split:<var>;<content>[;<sep=,>];}"
+documentation_link = "https://42.rockett.space/yna.html#split"
+metadata/_custom_type_script = "uid://dvgrhi2dy8xjb"
